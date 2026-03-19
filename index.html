@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KF-Airplane - Comme Skyscanner</title>
+    <meta name="google-signin-client_id" content="106211307871-cfrcf6r44vh5j05osno6k8u1jtph8cvl.apps.googleusercontent.com">
+    <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleSignIn()"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>✈️ KF-Airplane</h1>
+            </div>
+            <div id="user-section">
+                <img id="profile-pic" src="" alt="Profile" style="display: none; width: 32px; height: 32px; border-radius: 50%; margin-right: 8px;">
+                <span id="welcome-guest">Connexion</span>
+                <button id="login-btn" class="login-btn">Connexion</button>
+                <button id="logout-btn" style="display: none;">Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Search -->
+        <section class="hero-search">
+            <div class="container">
+                <div class="search-tabs">
+                    <button class="tab-btn active" data-type="oneway">Aller simple</button>
+                    <button class="tab-btn" data-type="roundtrip">Aller-retour</button>
+                </div>
+                <form id="flight-search-form" class="search-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Départ</label>
+                            <input type="text" id="origin" placeholder="Paris (PAR)" list="iata-list" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Destination</label>
+                            <input type="text" id="destination" placeholder="New York (JFK)" list="iata-list" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group date-group">
+                            <label>Aller</label>
+                            <input type="date" id="flight-date" required>
+                        </div>
+                        <div class="input-group date-group return-date" style="display: none;">
+                            <label>Retour</label>
+                            <input type="date" id="return-date">
+                        </div>
+                        <div class="input-group passengers">
+                            <label>Passagers</label>
+                            <select id="passengers">
+                                <option>1 adulte</option>
+                                <option>2 adultes</option>
+                                <option>1 adulte, 1 enfant</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="search-btn">Rechercher des vols</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="results-section" style="display: none;">
+            <div class="container">
+                <div id="loading" style="display: none;">Chargement...</div>
+                <div id="error" style="display: none;"></div>
+                <div id="results"></div>
+            </div>
+        </section>
+    </main>
+
+    <datalist id="iata-list">
+        <option value="PAR">Paris</option>
+        <option value="JFK">New York</option>
+        <option value="LAX">Los Angeles</option>
+        <option value="LHR">Londres</option>
+        <option value="CDG">Paris CDG</option>
+        <option value="DXB">Dubai</option>
+    </datalist>
+
+    <script src="script.js"></script>
+</body>
+</html>
